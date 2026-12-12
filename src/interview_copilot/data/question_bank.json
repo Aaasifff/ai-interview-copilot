@@ -1,0 +1,498 @@
+{
+  "roles": {
+    "ai_engineer": {
+      "title": "AI Engineer (junior)",
+      "topics": [
+        "rag",
+        "agents",
+        "llm_fundamentals",
+        "evaluation",
+        "machine_learning",
+        "python_core",
+        "concurrency",
+        "apis",
+        "deployment",
+        "behavioural"
+      ]
+    },
+    "data_analyst": {
+      "title": "Data Analyst (junior)",
+      "topics": [
+        "sql",
+        "data_cleaning",
+        "statistics",
+        "communication",
+        "machine_learning",
+        "python_core",
+        "behavioural"
+      ]
+    },
+    "python_developer": {
+      "title": "Python Developer (junior)",
+      "topics": [
+        "python_core",
+        "concurrency",
+        "apis",
+        "sql",
+        "testing",
+        "deployment",
+        "behavioural"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "rag-basics",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "rag",
+      "difficulty": "easy",
+      "question": "What is retrieval-augmented generation, and why would you use it instead of asking a language model directly?",
+      "key_points": [
+        "It retrieves relevant text from a knowledge source and adds it to the prompt",
+        "It reduces made-up answers by grounding the reply in real sources",
+        "It gives the model private or up-to-date information without retraining it"
+      ]
+    },
+    {
+      "id": "rag-chunking",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "rag",
+      "difficulty": "medium",
+      "question": "How do you decide how to split documents into chunks for a RAG system?",
+      "key_points": [
+        "Chunks that are too large bring in irrelevant text, and chunks that are too small lose context",
+        "Overlap or splitting on natural boundaries such as headings keeps ideas together",
+        "The choice should be tested by measuring retrieval quality on real questions"
+      ]
+    },
+    {
+      "id": "rag-debug",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "rag",
+      "difficulty": "hard",
+      "question": "Your RAG chatbot gives a wrong answer even though the right document is in the index. How do you find the cause?",
+      "key_points": [
+        "First check whether the right chunk was retrieved, to separate retrieval problems from generation problems",
+        "Retrieval fixes such as hybrid search, reranking, or better chunking or embeddings",
+        "Generation fixes such as a clearer prompt or telling the model to answer only from the context",
+        "Add the failing question to an evaluation set so that it does not come back"
+      ]
+    },
+    {
+      "id": "agents-what",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "agents",
+      "difficulty": "easy",
+      "question": "What makes something an AI agent rather than a single call to a language model?",
+      "key_points": [
+        "The model chooses which actions or tools to use",
+        "It works in a loop, using the result of one step to decide the next",
+        "There is a goal or stopping condition that ends the loop"
+      ]
+    },
+    {
+      "id": "agents-langgraph",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "agents",
+      "difficulty": "medium",
+      "question": "Why might you build an agent workflow as a graph, for example in LangGraph, instead of a plain loop?",
+      "key_points": [
+        "Explicit nodes and edges make the flow easier to control, test and debug",
+        "Shared state is passed between steps",
+        "Checkpoints let a run pause for a person and resume later"
+      ]
+    },
+    {
+      "id": "agents-mcp",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "agents",
+      "difficulty": "medium",
+      "question": "What problem does the Model Context Protocol solve?",
+      "key_points": [
+        "It is a standard way for AI applications to connect to tools and data",
+        "A tool server can be written once and reused by many clients",
+        "Servers describe their tools, so that clients can discover them"
+      ]
+    },
+    {
+      "id": "llm-hallucination",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "llm_fundamentals",
+      "difficulty": "easy",
+      "question": "What is a hallucination in a language model, and how can you reduce it?",
+      "key_points": [
+        "The model states something false or unsupported as if it were true",
+        "Grounding the answer in retrieved or supplied sources reduces it",
+        "Prompting the model to admit when it does not know, or checking answers afterwards, also helps"
+      ]
+    },
+    {
+      "id": "llm-finetune",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "llm_fundamentals",
+      "difficulty": "medium",
+      "question": "When would you fine-tune a model rather than use prompting or RAG?",
+      "key_points": [
+        "Fine-tuning suits a consistent style, format or narrow task",
+        "RAG suits facts that change or must be cited",
+        "Try prompting first, because fine-tuning costs data, time and maintenance"
+      ]
+    },
+    {
+      "id": "llm-eval",
+      "roles": [
+        "ai_engineer"
+      ],
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "question": "How would you measure whether a change to your prompt made an LLM application better?",
+      "key_points": [
+        "Use a fixed set of test questions with expected results",
+        "Compare the old and new versions on the same set using defined metrics or a rubric",
+        "Include human review or check that an automated judge agrees with people"
+      ]
+    },
+    {
+      "id": "ml-overfit",
+      "roles": [
+        "ai_engineer",
+        "data_analyst"
+      ],
+      "topic": "machine_learning",
+      "difficulty": "easy",
+      "question": "What is overfitting, and how do you detect and reduce it?",
+      "key_points": [
+        "The model learns noise in the training data and does not generalise",
+        "It shows as good training results but worse results on unseen validation data",
+        "Reduce it with more data, regularisation, a simpler model or early stopping"
+      ]
+    },
+    {
+      "id": "ml-imbalance",
+      "roles": [
+        "ai_engineer",
+        "data_analyst"
+      ],
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "question": "A fraud model is 99 percent accurate. Why might that be meaningless, and what would you look at instead?",
+      "key_points": [
+        "With very few fraud cases, always predicting 'not fraud' also scores highly",
+        "Use precision and recall, F1, or a precision-recall curve",
+        "Choose the balance using the cost of missed fraud against false alarms"
+      ]
+    },
+    {
+      "id": "sql-joins",
+      "roles": [
+        "data_analyst",
+        "python_developer"
+      ],
+      "topic": "sql",
+      "difficulty": "easy",
+      "question": "Explain the difference between an INNER JOIN and a LEFT JOIN, with an example of when you would use each.",
+      "key_points": [
+        "INNER JOIN returns only the rows that match in both tables",
+        "LEFT JOIN keeps every row from the left table and fills missing matches with NULL",
+        "A realistic example, such as finding customers who have no orders"
+      ]
+    },
+    {
+      "id": "sql-having",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "sql",
+      "difficulty": "easy",
+      "question": "What is the difference between WHERE and HAVING in SQL?",
+      "key_points": [
+        "WHERE filters rows before grouping",
+        "HAVING filters groups after aggregation",
+        "Conditions on aggregates such as COUNT or SUM belong in HAVING"
+      ]
+    },
+    {
+      "id": "sql-window",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "sql",
+      "difficulty": "medium",
+      "question": "What is a window function, and when would you use one instead of GROUP BY?",
+      "key_points": [
+        "It calculates across related rows without collapsing them into one row",
+        "It uses OVER, usually with PARTITION BY or ORDER BY",
+        "An example such as ranking, a running total or comparing with the previous row"
+      ]
+    },
+    {
+      "id": "sql-slow",
+      "roles": [
+        "data_analyst",
+        "python_developer"
+      ],
+      "topic": "sql",
+      "difficulty": "hard",
+      "question": "A query that used to take a second now takes a minute. How do you investigate it?",
+      "key_points": [
+        "Read the execution plan to see where the time goes",
+        "Check indexes on the columns used for filtering and joining",
+        "Consider whether data growth, stale statistics or locking changed the behaviour",
+        "Rewrite the query to read less data, then measure again"
+      ]
+    },
+    {
+      "id": "clean-missing",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "data_cleaning",
+      "difficulty": "easy",
+      "question": "You receive a dataset with a lot of missing values. What do you do?",
+      "key_points": [
+        "Find out how much is missing and why before changing anything",
+        "Choose between dropping, filling or flagging, depending on the column and the reason",
+        "Document the choice and check how it affects the result"
+      ]
+    },
+    {
+      "id": "clean-duplicates",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "data_cleaning",
+      "difficulty": "medium",
+      "question": "Two reports show different revenue for the same month. How do you find out which one is right?",
+      "key_points": [
+        "Compare the definitions, such as refunds, tax, currency or date used",
+        "Check for duplicated rows, often caused by joins",
+        "Trace both back to the source data and reconcile a small sample",
+        "Agree and document one definition with the stakeholders"
+      ]
+    },
+    {
+      "id": "stats-pvalue",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "statistics",
+      "difficulty": "medium",
+      "question": "How would you explain a p-value to a manager who does not know statistics?",
+      "key_points": [
+        "It is how surprising the result would be if there were really no effect",
+        "It is not the probability that the idea is true",
+        "A small p-value does not mean that the effect is large or important"
+      ]
+    },
+    {
+      "id": "stats-mean-median",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "statistics",
+      "difficulty": "easy",
+      "question": "When would you report the median rather than the mean?",
+      "key_points": [
+        "When the data is skewed or has outliers",
+        "Outliers pull the mean but barely move the median",
+        "An example such as salaries or house prices"
+      ]
+    },
+    {
+      "id": "viz-dashboard",
+      "roles": [
+        "data_analyst"
+      ],
+      "topic": "communication",
+      "difficulty": "medium",
+      "question": "How would you design a dashboard for a sales manager?",
+      "key_points": [
+        "Start from the decisions that the manager needs to make",
+        "Show a few key measures clearly, with comparison to a target or earlier period",
+        "Choose chart types that suit the data and avoid clutter",
+        "Get feedback and improve it after they use it"
+      ]
+    },
+    {
+      "id": "py-list-tuple",
+      "roles": [
+        "python_developer",
+        "data_analyst"
+      ],
+      "topic": "python_core",
+      "difficulty": "easy",
+      "question": "What is the difference between a list and a tuple in Python, and when would you choose each?",
+      "key_points": [
+        "Lists can be changed and tuples cannot",
+        "Tuples can be dictionary keys when their contents are hashable",
+        "Use a tuple for a fixed record and a list for a collection that changes"
+      ]
+    },
+    {
+      "id": "py-mutable-default",
+      "roles": [
+        "python_developer"
+      ],
+      "topic": "python_core",
+      "difficulty": "medium",
+      "question": "What goes wrong when a Python function uses an empty list as a default argument?",
+      "key_points": [
+        "The default is created once, when the function is defined",
+        "The same list is shared between calls, so values build up",
+        "Use None as the default and create the list inside the function"
+      ]
+    },
+    {
+      "id": "py-generators",
+      "roles": [
+        "python_developer",
+        "ai_engineer"
+      ],
+      "topic": "python_core",
+      "difficulty": "medium",
+      "question": "What is a generator in Python, and when is it better than a list?",
+      "key_points": [
+        "It produces values one at a time, using yield",
+        "It saves memory on large or endless sequences",
+        "It can be used up only once"
+      ]
+    },
+    {
+      "id": "py-gil",
+      "roles": [
+        "python_developer"
+      ],
+      "topic": "concurrency",
+      "difficulty": "hard",
+      "question": "When would you use threads, processes or asyncio in Python?",
+      "key_points": [
+        "In standard CPython the GIL stops threads from running Python code in parallel",
+        "Threads or asyncio suit work that waits for input and output, such as network calls",
+        "Processes suit work that is heavy on the CPU"
+      ]
+    },
+    {
+      "id": "py-race",
+      "roles": [
+        "python_developer",
+        "ai_engineer"
+      ],
+      "topic": "concurrency",
+      "difficulty": "medium",
+      "question": "What is a race condition, and how would you prevent one?",
+      "key_points": [
+        "The result depends on the timing of threads or processes that share data",
+        "Protect shared data with a lock, or make the operation atomic",
+        "Avoid sharing by passing work through a queue"
+      ]
+    },
+    {
+      "id": "api-rest",
+      "roles": [
+        "python_developer",
+        "ai_engineer"
+      ],
+      "topic": "apis",
+      "difficulty": "easy",
+      "question": "What makes an HTTP API well designed?",
+      "key_points": [
+        "Clear resource URLs with the right methods, such as GET and POST",
+        "Correct status codes and useful error messages",
+        "Input validation and authentication"
+      ]
+    },
+    {
+      "id": "api-timeout",
+      "roles": [
+        "python_developer",
+        "ai_engineer"
+      ],
+      "topic": "apis",
+      "difficulty": "hard",
+      "question": "Your service calls an external API that sometimes fails or hangs. How do you make your service reliable?",
+      "key_points": [
+        "Set a timeout on every call",
+        "Retry temporary failures with increasing delays and a limit",
+        "Make sure that retries are safe, for example with idempotency",
+        "Fall back or fail gracefully, and log or monitor the failures"
+      ]
+    },
+    {
+      "id": "test-unit",
+      "roles": [
+        "python_developer"
+      ],
+      "topic": "testing",
+      "difficulty": "easy",
+      "question": "What is the difference between a unit test and an integration test?",
+      "key_points": [
+        "A unit test checks one small piece on its own",
+        "An integration test checks that several parts work together",
+        "Unit tests are fast and numerous, while integration tests are slower and fewer"
+      ]
+    },
+    {
+      "id": "docker-why",
+      "roles": [
+        "python_developer",
+        "ai_engineer"
+      ],
+      "topic": "deployment",
+      "difficulty": "easy",
+      "question": "What is Docker, and what problem does it solve for a development team?",
+      "key_points": [
+        "It packages an application with its dependencies",
+        "It runs the same way on different machines",
+        "An image is the template and a container is a running instance"
+      ]
+    },
+    {
+      "id": "star-challenge",
+      "roles": [
+        "ai_engineer",
+        "data_analyst",
+        "python_developer"
+      ],
+      "topic": "behavioural",
+      "difficulty": "easy",
+      "question": "Tell me about a difficult technical problem you solved in a project.",
+      "key_points": [
+        "Describes a specific situation and problem",
+        "Explains what the candidate personally did",
+        "Gives the result and what they learned"
+      ]
+    },
+    {
+      "id": "star-learning",
+      "roles": [
+        "ai_engineer",
+        "data_analyst",
+        "python_developer"
+      ],
+      "topic": "behavioural",
+      "difficulty": "medium",
+      "question": "Tell me about a time you had to learn a new tool or technology quickly.",
+      "key_points": [
+        "Names a specific tool and why it was needed",
+        "Explains how they learned it",
+        "Shows what they built or achieved with it"
+      ]
+    }
+  ]
+}

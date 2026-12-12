@@ -1,0 +1,40 @@
+[project]
+name = "ai-interview-copilot"
+version = "0.1.0"
+description = "Local interview practice: a LangGraph workflow, a custom MCP server and a Streamlit app."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "langgraph>=1.3,<2",
+    "langgraph-checkpoint-sqlite>=3.2,<4",
+    "langchain[mcp]>=1.5.3,<2",
+    "langchain-ollama>=1.2,<2",
+    "langchain-anthropic>=1,<2",
+    "faster-whisper>=1.2,<2",
+    "streamlit>=1.68,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/interview_copilot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[project.scripts]
+interview-copilot = "interview_copilot.cli:main"
+interview-copilot-mcp = "interview_copilot.mcp_server:main"

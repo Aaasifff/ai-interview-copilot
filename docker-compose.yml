@@ -1,0 +1,50 @@
+services:
+  # The MCP server: questions, rubrics and practice history. Not reachable from outside.
+  mcp:
+    build: .
+    image: ai-interview-copilot
+    command: interview-copilot-mcp
+    environment:
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      MCP_ALLOWED_HOSTS: mcp:8000
+    volumes:
+      - history:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8000), 2)"]
+      interval: 5s
+      retries: 10
+      start_period: 10s
+
+  # The Streamlit app, which runs the LangGraph workflow. Open http://localhost:8501
+  app:
+    image: ai-interview-copilot
+    depends_on:
+      mcp:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      MCP_URL: http://mcp:8000/mcp
+      LLM_MODEL: ${LLM_MODEL:-ollama:qwen2.5:7b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      WHISPER_MODEL: ${WHISPER_MODEL:-base.en}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - sessions:/data
+      - models:/models
+
+  # Optional, for a computer without Ollama: docker compose --profile ollama up
+  ollama:
+    image: ollama/ollama
+    profiles: [ollama]
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  history:
+  sessions:
+  models:
+  ollama:
